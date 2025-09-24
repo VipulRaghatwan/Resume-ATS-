@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Results - ResumeATS Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/analysis.css">
+    
+    <!-- Chart.js for interactive charts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    
+    <!-- PDF Generation Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="index.html" class="logo">ResumeATS Pro</a>
+                <ul class="nav-links">
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="#" class="active">Analysis Results</a></li>
+                    <li><button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button></li>
+                    <li><button class="btn btn-ghost" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout
+                    </button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Analysis Results Content -->
+    <main class="analysis-results">
+        <!-- Results Header -->
+        <section class="results-header">
+            <div class="container">
+                <div class="results-title">
+                    <h1>Resume Analysis Results</h1>
+                    <div class="analysis-meta">
+                        <span class="file-name" id="analyzedFileName">resume.pdf</span>
+                        <span class="analysis-date" id="analysisDate">March 15, 2024</span>
+                    </div>
+                </div>
+                <div class="results-actions">
+                    <button class="btn btn-primary" id="downloadPDFBtn">
+                        <i class="fas fa-download"></i>
+                        Download PDF Report
+                    </button>
+                    <button class="btn btn-secondary" id="backToDashboardBtn">
+                        <i class="fas fa-arrow-left"></i>
+                        Back to Dashboard
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Overall Score Section -->
+        <section class="overall-score-section">
+            <div class="container">
+                <div class="score-overview">
+                    <div class="main-score">
+                        <div class="score-circle-large" id="overallScoreCircle">
+                            <div class="score-value" id="overallScore">0</div>
+                            <div class="score-label">Overall ATS Score</div>
+                        </div>
+                        <div class="score-interpretation" id="scoreInterpretation">
+                            Excellent ATS compatibility
+                        </div>
+                    </div>
+                    <div class="key-metrics">
+                        <div class="metric-card">
+                            <div class="metric-icon keyword-match">
+                                <i class="fas fa-key"></i>
+                            </div>
+                            <div class="metric-info">
+                                <div class="metric-value" id="keywordMatchScore">0%</div>
+                                <div class="metric-label">Keyword Match</div>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon skills-coverage">
+                                <i class="fas fa-tools"></i>
+                            </div>
+                            <div class="metric-info">
+                                <div class="metric-value" id="skillsCoverageScore">0%</div>
+                                <div class="metric-label">Skills Coverage</div>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon experience">
+                                <i class="fas fa-briefcase"></i>
+                            </div>
+                            <div class="metric-info">
+                                <div class="metric-value" id="experienceScore">0%</div>
+                                <div class="metric-label">Experience Relevance</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Section -->
+        <section class="charts-section">
+            <div class="container">
+                <div class="charts-grid">
+                    <!-- Radar Chart -->
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3>Skills & Performance Overview</h3>
+                            <p>Comprehensive view of all analysis parameters</p>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="radarChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Bar Chart -->
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3>Parameter Breakdown</h3>
+                            <p>Individual scores for each evaluation criteria</p>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="barChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detailed Analysis Section -->
+        <section class="detailed-analysis">
+            <div class="container">
+                <h2 class="section-title">Detailed Analysis & Recommendations</h2>
+                <div class="analysis-grid" id="analysisGrid">
+                    <!-- Analysis cards will be dynamically generated -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Recommendations Section -->
+        <section class="recommendations-section">
+            <div class="container">
+                <h2 class="section-title">Top Recommendations</h2>
+                <div class="recommendations-list" id="recommendationsList">
+                    <!-- Recommendations will be dynamically generated -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Scripts -->
+    <!-- Scripts - CORRECTED ORDER -->
+    <script src="js/app.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/pdf-generator.js"></script>
+    <script src="js/analysis.js"></script>
+    <script>
+        // Check authentication and load analysis results
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('Analysis page loaded');
+            
+            if (!checkAuth()) {
+                console.log('User not authenticated, redirecting...');
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            // Add navigation button event listeners
+            const backToDashboardBtn = document.getElementById('backToDashboardBtn');
+            const downloadPDFBtn = document.getElementById('downloadPDFBtn');
+            
+            if (backToDashboardBtn) {
+                backToDashboardBtn.addEventListener('click', () => {
+                    console.log('Back to dashboard clicked');
+                    window.location.href = 'dashboard.html';
+                });
+            }
+            
+            if (downloadPDFBtn) {
+                downloadPDFBtn.addEventListener('click', async () => {
+                    console.log('Download PDF clicked');
+                    const savedResults = localStorage.getItem('ats_analysis_results');
+                    if (savedResults) {
+                        const results = JSON.parse(savedResults);
+                        console.log('Generating PDF with results:', results);
+                        await pdfGenerator.generateReport(results);
+                    } else {
+                        showNotification('No analysis results found for PDF generation', 'error');
+                    }
+                });
+            }
+            
+            // Load analysis results
+            loadAnalysisResults();
+        });
+    </script>
+</body>
+</html>
